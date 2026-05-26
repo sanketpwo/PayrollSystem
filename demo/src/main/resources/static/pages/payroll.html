@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="layout">
+    <div class="sidebar">
+        <h2>Payroll</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="employee.html">Employees</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="payroll.html" class="active">Payroll</a>
+        <a href="payslip.html">Payslip</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Payroll Management</h1>
+        </div>
+
+        <div class="card-box">
+            <h3 class="card-title">Generate Payroll</h3>
+
+            <form onsubmit="generatePayroll(event)">
+                <div class="row">
+                    <div class="col-md-5">
+                        <label class="form-label">Employee</label>
+                        <select id="employeeSelect" class="form-select">
+                            <option value="">Select Employee</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Month</label>
+                        <input id="month" type="month" class="form-control">
+                    </div>
+
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="submit">
+                            Generate Payroll
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-box">
+            <h3 class="card-title">Payroll History</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Month</th>
+                        <th>Salary</th>
+                        <th>HRA</th>
+                        <th>Bonus</th>
+                        <th>Deductions</th>
+                        <th>Net Salary</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="payrollTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="../js/payroll.js"></script>
+</body>
+</html>
